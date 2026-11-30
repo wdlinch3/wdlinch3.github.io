@@ -102,3 +102,24 @@ ss_solar_system_1:
   - aa.x.euclidean_geometry.parallax.020
   title: 'Solar System I: Structure'
   reading_url: /aa/ss/solar_system_1/
+ss_solar_system_2:
+  codes:
+  - aa.ss.solar_system2.formation_theory.010
+  - aa.ss.solar_system2.composition.010
+  - aa.ss.solar_system2.composition.020
+  - aa.ss.solar_system2.composition.030
+  - aa.ss.solar_system2.density.010
+  - aa.ss.solar_system2.density.020
+  - aa.ss.solar_system2.energy.010
+  - aa.ss.solar_system2.energy.020
+  - aa.ss.solar_system3.quantitative.010
+  - aa.ss.solar_system3.quantitative.020
+  - aa.ss.solar_system2.jeans.010
+  - aa.ss.solar_system3.quantitative.030
+  - aa.ss.solar_system2.fragmentation.010
+  - aa.ss.solar_system2.fragmentation.020
+  - aa.ss.solar_system2.formation_theory.070
+  - aa.ss.solar_system2.cooling.010
+  - aa.ss.solar_system2.cooling.020
+  title: "Solar System II: Origins — Clouds and Collapse"
+  reading_url: /aa/ss/solar_system_2/

@@ -386,78 +386,138 @@
       "text": "use spherical volume scaling and mean density to explain why diameter ratios and mass ratios differ, and why similarly sized bodies can have different masses and surface gravities."
     },
     "aa.ss.solar_system2.formation_theory.010": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
-      "text": "explain nebular theory in terms of interstellar matter (ISM), giant molecular clouds (GMCs), dust, radiative cooling, Jeans instability, cloud collapse and fragmentation, angular momentum, spin-up, flattening, frictional heating, the T Tauri phase, and gas expulsion."
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Cloud origins",
+      "text": "explain how a dense region within a molecular cloud can form a stellar system, distinguishing the parent GMC from a star-forming core and describing the roles of gas, dust, gravity, and cooling."
+    },
+    "aa.ss.solar_system2.composition.010": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Composition",
+      "text": "convert hydrogen and helium abundances by number of nuclei into mass fractions, and explain why percentages by number and by mass differ."
+    },
+    "aa.ss.solar_system2.composition.020": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Composition",
+      "text": "distinguish nucleons from freely moving gas particles, estimate nucleon counts from mass, and explain when electron mass can be neglected while free electrons must still be counted."
+    },
+    "aa.ss.solar_system2.composition.030": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Composition",
+      "text": "calculate the mean mass per freely moving particle for molecular, atomic, and ionized gas, including a hydrogen–helium mixture, and explain how changing the particle count changes the mean molecular weight."
+    },
+    "aa.ss.solar_system2.density.010": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Cloud density",
+      "text": "calculate mean densities from masses and radii, predict density ratios by scaling, and distinguish whole-cloud averages from the properties of smaller regions."
+    },
+    "aa.ss.solar_system2.density.020": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Cloud density",
+      "text": "find density bounds from independently supplied mass and diameter ranges and explain why observed density ranges require paired measurements for individual clouds."
+    },
+    "aa.ss.solar_system2.energy.010": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Gravitational energy",
+      "text": "apply the gravitational potential energy of a uniform sphere, check its dimensions and sign, and calculate the positive energy released during contraction at fixed mass."
+    },
+    "aa.ss.solar_system2.energy.020": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Gravitational energy",
+      "text": "explain why the change in gravitational potential energy alone does not determine how much energy heats the gas or escapes as radiation."
+    },
+    "aa.ss.solar_system3.quantitative.010": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Thermal support",
+      "text": "use the virial balance and translational thermal energy to derive the temperature required for thermal support, retain the uniform-sphere coefficient, and compare that temperature with the actual temperature while stating the model’s omitted sources of support."
+    },
+    "aa.ss.solar_system3.quantitative.020": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Jeans mass",
+      "text": "derive the Jeans-mass scaling by eliminating radius from an order-of-magnitude thermal–gravitational balance, and calculate and interpret its dependence on temperature, density, and composition using a stated coefficient convention."
+    },
+    "aa.ss.solar_system2.jeans.010": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": null,
+      "text": "compare each region’s mass with its own local Jeans mass and explain why collapse of a whole cloud does not imply independent collapse of every parcel inside it."
+    },
+    "aa.ss.solar_system3.quantitative.030": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Collapse times",
+      "text": "derive the gravitational timescale from density and the gravitational constant, calculate and compare coefficient-one estimates, and distinguish these from the exact free-fall time for an initially uniform, pressureless sphere released from rest."
+    },
+    "aa.ss.solar_system2.fragmentation.010": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Fragmentation",
+      "text": "compare sound-crossing and gravitational times to explain when pressure can smooth a density enhancement and when it can grow relative to its surroundings."
+    },
+    "aa.ss.solar_system2.fragmentation.020": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Fragmentation",
+      "text": "distinguish uniform contraction from fragmentation, and explain why separate fragments require density variations that can grow around their own centers."
+    },
+    "aa.ss.solar_system2.formation_theory.070": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Simulation interpretation",
+      "text": "describe features in a molecular-cloud simulation, distinguish observation from inference, relate one feature to the cloud model, and formulate a question about a feature the model does not explain."
+    },
+    "aa.ss.solar_system2.cooling.010": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Heating and cooling",
+      "text": "calculate Jeans-mass ratios for specified density and temperature changes at fixed composition, and track the ratio of a fixed gas mass to its changing Jeans mass."
+    },
+    "aa.ss.solar_system2.cooling.020": {
+      "section": "Solar System II: Clouds and Collapse",
+      "topic": "Heating and cooling",
+      "text": "explain how radiative cooling limits heating during contraction and can permit further fragmentation, and why a changed Jeans mass alone neither proves that collapse stops nor predicts the number of fragments."
     },
     "aa.ss.solar_system2.formation_theory.020": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "explain qualitatively what angular momentum is and how its conservation leads to spin-up and flattening of the protoplanetary disk."
     },
     "aa.ss.solar_system2.formation_theory.030": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "explain what accretion is and how planetesimals form."
     },
     "aa.ss.solar_system2.formation_theory.040": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "explain how heating of the collapsing protostellar bulge contributed to planetary differentiation."
     },
     "aa.ss.solar_system2.formation_theory.050": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "explain what the asteroid belt is and why it exists."
     },
     "aa.ss.solar_system2.formation_theory.060": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "explain the roles of the gas giants in the formation of the Kuiper belt and Oort cloud."
     },
-    "aa.ss.solar_system2.formation_theory.070": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
-      "text": "describe with proper vocabulary what is happening in numerical simulations of GMC collapse and fragmentation."
-    },
     "aa.ss.solar_system2.formation_theory.080": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "describe the temperature profile of the proto-solar system, identify the ice line, describe the formation of refractory materials, and use this to explain planetary differentiation."
     },
     "aa.ss.solar_system2.formation_theory.090": {
-      "section": "Solar System II",
-      "topic": "Formation theory",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "describe gravitational assists by appealing to conservation of linear momentum, and relate them both to space travel and to Solar System structure."
     },
-    "aa.ss.solar_system3.quantitative.010": {
-      "section": "Solar System III",
-      "topic": "Quantitatively",
-      "text": "apply the Virial Theorem to determine conditions for the stability of a warm, self-gravitating molecular cloud and the onset of Jeans instability."
-    },
-    "aa.ss.solar_system3.quantitative.020": {
-      "section": "Solar System III",
-      "topic": "Quantitatively",
-      "text": "calculate the Jeans mass $M_J$ or critical temperature $T_c$ from thermodynamic stability arguments for a cloud fragment."
-    },
-    "aa.ss.solar_system3.quantitative.030": {
-      "section": "Solar System III",
-      "topic": "Quantitatively",
-      "text": "calculate the free-fall time $t_{\\mathrm{ff}}$ for the collapse of a giant molecular cloud from its initial density."
-    },
     "aa.ss.solar_system3.quantitative.040": {
-      "section": "Solar System III",
-      "topic": "Quantitatively",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "calculate how the temperature of the central region increases as a function of the size of a collapsing cloud."
     },
     "aa.ss.solar_system3.quantitative.050": {
-      "section": "Solar System III",
-      "topic": "Quantitatively",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "construct a realistic model of the temperature profile of the proto-solar system and identify the ice line."
     },
     "aa.ss.solar_system3.quantitative.060": {
-      "section": "Solar System III",
-      "topic": "Quantitatively",
+      "section": "Solar System III and Later Formation Topics — Pending Review",
+      "topic": null,
       "text": "calculate the change in velocity, $\\Delta v$, of a small body in a one-dimensional gravitational assist."
     },
     "aa.ss.sol.structure.010": {
@@ -1113,17 +1173,29 @@
         "aa.ss.solar_system1.planetary_comparisons.020",
         "aa.ss.solar_system1.planetary_comparisons.030",
         "aa.ss.solar_system2.formation_theory.010",
+        "aa.ss.solar_system2.composition.010",
+        "aa.ss.solar_system2.composition.020",
+        "aa.ss.solar_system2.composition.030",
+        "aa.ss.solar_system2.density.010",
+        "aa.ss.solar_system2.density.020",
+        "aa.ss.solar_system2.energy.010",
+        "aa.ss.solar_system2.energy.020",
+        "aa.ss.solar_system3.quantitative.010",
+        "aa.ss.solar_system3.quantitative.020",
+        "aa.ss.solar_system2.jeans.010",
+        "aa.ss.solar_system3.quantitative.030",
+        "aa.ss.solar_system2.fragmentation.010",
+        "aa.ss.solar_system2.fragmentation.020",
+        "aa.ss.solar_system2.formation_theory.070",
+        "aa.ss.solar_system2.cooling.010",
+        "aa.ss.solar_system2.cooling.020",
         "aa.ss.solar_system2.formation_theory.020",
         "aa.ss.solar_system2.formation_theory.030",
         "aa.ss.solar_system2.formation_theory.040",
         "aa.ss.solar_system2.formation_theory.050",
         "aa.ss.solar_system2.formation_theory.060",
-        "aa.ss.solar_system2.formation_theory.070",
         "aa.ss.solar_system2.formation_theory.080",
         "aa.ss.solar_system2.formation_theory.090",
-        "aa.ss.solar_system3.quantitative.010",
-        "aa.ss.solar_system3.quantitative.020",
-        "aa.ss.solar_system3.quantitative.030",
         "aa.ss.solar_system3.quantitative.040",
         "aa.ss.solar_system3.quantitative.050",
         "aa.ss.solar_system3.quantitative.060",
@@ -1458,12 +1530,35 @@
       ],
       "title": "Solar System I: Structure",
       "reading_url": "/aa/ss/solar_system_1/"
+    },
+    "ss_solar_system_2": {
+      "codes": [
+        "aa.ss.solar_system2.formation_theory.010",
+        "aa.ss.solar_system2.composition.010",
+        "aa.ss.solar_system2.composition.020",
+        "aa.ss.solar_system2.composition.030",
+        "aa.ss.solar_system2.density.010",
+        "aa.ss.solar_system2.density.020",
+        "aa.ss.solar_system2.energy.010",
+        "aa.ss.solar_system2.energy.020",
+        "aa.ss.solar_system3.quantitative.010",
+        "aa.ss.solar_system3.quantitative.020",
+        "aa.ss.solar_system2.jeans.010",
+        "aa.ss.solar_system3.quantitative.030",
+        "aa.ss.solar_system2.fragmentation.010",
+        "aa.ss.solar_system2.fragmentation.020",
+        "aa.ss.solar_system2.formation_theory.070",
+        "aa.ss.solar_system2.cooling.010",
+        "aa.ss.solar_system2.cooling.020"
+      ],
+      "title": "Solar System II: Origins — Clouds and Collapse",
+      "reading_url": "/aa/ss/solar_system_2/"
     }
   },
   "provenance": {
     "ss": {
       "source": "support-files/aa@tj_general_info/vlo/vlo_aa_ss.qmd",
-      "sha256": "d16d702a867faf0282ff139eb95667762e1e542302a9a0259d7d580b56c81c1b"
+      "sha256": "4ff58d6557d8eccfa38320b97809b7c1389a6fadb906dfa592ecc63a72114fd4"
     },
     "x": {
       "source": "support-files/aa@tj_general_info/vlo/vlo_aa_x.qmd",
