@@ -120,6 +120,7 @@ ss:
             status: available
             description: "Molecular clouds, gravitational binding and the virial theorem, Jeans mass, collapse timescales, and the role of cooling in fragmentation."
           - title: "Solar System III: The Protosun and Planets"
+            objectives_id: ss_solar_system_3
             url: "/aa/ss/solar_system_3/"
             download_url: "/aa/assignments/ss_solar_system_3.zip"
             status: available

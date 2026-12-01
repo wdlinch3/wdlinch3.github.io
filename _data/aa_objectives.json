@@ -471,54 +471,109 @@
       "text": "explain how radiative cooling limits heating during contraction and can permit further fragmentation, and why a changed Jeans mass alone neither proves that collapse stops nor predicts the number of fragments."
     },
     "aa.ss.solar_system2.formation_theory.020": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "explain qualitatively what angular momentum is and how its conservation leads to spin-up and flattening of the protoplanetary disk."
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Spin-up and disk formation",
+      "text": "explain how angular-momentum conservation leads to spin-up during contraction, and how interactions and energy loss help material settle into a rotating disk."
     },
-    "aa.ss.solar_system2.formation_theory.030": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "explain what accretion is and how planetesimals form."
-    },
-    "aa.ss.solar_system2.formation_theory.040": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "explain how heating of the collapsing protostellar bulge contributed to planetary differentiation."
-    },
-    "aa.ss.solar_system2.formation_theory.050": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "explain what the asteroid belt is and why it exists."
-    },
-    "aa.ss.solar_system2.formation_theory.060": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "explain the roles of the gas giants in the formation of the Kuiper belt and Oort cloud."
-    },
-    "aa.ss.solar_system2.formation_theory.080": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "describe the temperature profile of the proto-solar system, identify the ice line, describe the formation of refractory materials, and use this to explain planetary differentiation."
-    },
-    "aa.ss.solar_system2.formation_theory.090": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "describe gravitational assists by appealing to conservation of linear momentum, and relate them both to space travel and to Solar System structure."
+    "aa.ss.solar_system3.spin.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Spin-up estimates",
+      "text": "derive and apply angular-speed and period scalings for fixed-mass, fixed-shape contraction, compare the result with a circular orbital period, and explain why this model cannot describe a finished disk."
     },
     "aa.ss.solar_system3.quantitative.040": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "calculate how the temperature of the central region increases as a function of the size of a collapsing cloud."
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Protosolar temperature",
+      "text": "derive and apply a characteristic interior-temperature scaling from gravitational and thermal energy, choose a suitable mean particle mass, and distinguish coefficient-one and uniform-sphere virial estimates from a measured central or surface temperature."
+    },
+    "aa.ss.solar_system3.thermal.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Heating and cooling",
+      "text": "distinguish isothermal compression, adiabatic compression, and slow radiating contraction, and explain how inefficient radiative escape can allow thermal pressure to grow and slow infall."
+    },
+    "aa.ss.solar_system3.energy.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Contraction energy budget",
+      "text": "use the virial relation for a slowly contracting, nearly supported gas object to track gravitational, thermal, and total energy, calculate the fraction of released energy radiated, and explain how energy loss can accompany rising temperature."
+    },
+    "aa.ss.solar_system3.evolution.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "The young star",
+      "text": "distinguish the protosun, T Tauri phase, and zero-age main sequence, and explain how sustained hydrogen fusion changes the energy supply while thermal pressure continues to support the star."
+    },
+    "aa.ss.solar_system2.formation_theory.030": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Solid growth",
+      "text": "distinguish condensation, grain sticking, accretion, planetesimals, and protoplanets, and explain why a simple sticking model does not describe every stage of planet formation."
+    },
+    "aa.ss.solar_system3.dust.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Dust collection",
+      "text": "use swept volume and a thin spherical layer to compare dust mass collection with radius growth, distinguish grain density from surrounding dust density, and explain the radius-independent growth rate under the stated assumptions."
+    },
+    "aa.ss.solar_system3.radiation.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Stellar irradiation",
+      "text": "derive the inverse-square energy flux from spherical spreading, combine it with the supplied Stefan–Boltzmann law to obtain an irradiation-temperature scaling, and estimate the equilibrium temperature of a spherical blackbody using its intercepting and emitting areas."
     },
     "aa.ss.solar_system3.quantitative.050": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "construct a realistic model of the temperature profile of the proto-solar system and identify the ice line."
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Disk temperature models",
+      "text": "construct and interpret viscous and irradiation monomial temperature profiles on logarithmic axes, combine their fourth powers as supplied, and identify the transition between dominant energy sources while distinguishing model assumptions from measurements."
+    },
+    "aa.ss.solar_system3.phases.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Water phase diagrams",
+      "text": "identify solid, liquid, and vapor regions and phase boundaries on a water phase diagram, explain the triple point, and interpret the pressure dependence of melting and the absence of equilibrium liquid below triple-point pressure."
+    },
+    "aa.ss.solar_system3.phases.020": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Ice–vapor equilibrium",
+      "text": "use a specified water-vapor partial-pressure range to read an ice–vapor equilibrium temperature interval, explain its pressure dependence, and distinguish this criterion from freezing liquid water near atmospheric pressure."
+    },
+    "aa.ss.solar_system3.ice_line.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "The water ice line",
+      "text": "combine an equilibrium-temperature interval with a disk-temperature curve to locate an ice-line radius interval, identify where ice can persist, and predict its movement when the disk cools at fixed water-vapor pressure."
+    },
+    "aa.ss.solar_system2.formation_theory.080": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Composition across the disk",
+      "text": "use a condensation sequence to distinguish refractory and volatile solids and explain radial differences in planetary building material, while distinguishing ice-rich solids from the acquisition of hydrogen and helium envelopes."
+    },
+    "aa.ss.solar_system2.formation_theory.040": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Planetary differentiation",
+      "text": "explain how impact energy and radioactive decay can enable melting and internal separation of dense metal from silicates, and distinguish this differentiation from temperature-dependent sorting across the disk."
+    },
+    "aa.ss.solar_system3.impacts.010": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Impact energy estimates",
+      "text": "compare a protoplanet with familiar bodies, calculate impact energy per unit impactor mass from gravitational energy or escape speed, and estimate an upper limit on melted mass while explaining why this alone does not establish whole-planet melting."
+    },
+    "aa.ss.solar_system2.formation_theory.090": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Encounter frames and energy",
+      "text": "transform signed velocities between the Sun and center-of-mass frames in an idealized one-dimensional encounter, interpret changes in direction and speed, and explain the small body’s energy gain or loss and the planet’s recoil using conservation laws."
     },
     "aa.ss.solar_system3.quantitative.060": {
-      "section": "Solar System III and Later Formation Topics — Pending Review",
-      "topic": null,
-      "text": "calculate the change in velocity, $\\Delta v$, of a small body in a one-dimensional gravitational assist."
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Scattering and escape",
+      "text": "use the mass-weighted center-of-mass velocity and idealized reversal to calculate an outgoing velocity, apply the large-planet-mass approximation, and compare outgoing speed with solar escape speed to distinguish escape from a bound outcome."
+    },
+    "aa.ss.solar_system2.formation_theory.060": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Small-body reservoirs",
+      "text": "distinguish Kuiper-belt remnants and scattered populations from the distant bound Oort cloud, and explain how giant-planet encounters and, for distant objects, passing stars and Galactic gravity help redistribute material without equating outward scattering with escape."
+    },
+    "aa.ss.solar_system3.evolution.020": {
+      "section": "Solar System III: The Protosun and Planets",
+      "topic": "Connecting the history",
+      "text": "explain the overlapping development of the central star and disk from cloud fragmentation through planetary growth and disk dispersal, connect model results with present-day features, and identify a feature the simplified model does not explain."
+    },
+    "aa.ss.solar_system2.formation_theory.050": {
+      "section": "Later Formation Topic — Pending Review",
+      "topic": "Asteroid belt",
+      "text": "explain what the asteroid belt is and why it exists."
     },
     "aa.ss.sol.structure.010": {
       "section": "Sol",
@@ -1190,15 +1245,26 @@
         "aa.ss.solar_system2.cooling.010",
         "aa.ss.solar_system2.cooling.020",
         "aa.ss.solar_system2.formation_theory.020",
-        "aa.ss.solar_system2.formation_theory.030",
-        "aa.ss.solar_system2.formation_theory.040",
-        "aa.ss.solar_system2.formation_theory.050",
-        "aa.ss.solar_system2.formation_theory.060",
-        "aa.ss.solar_system2.formation_theory.080",
-        "aa.ss.solar_system2.formation_theory.090",
+        "aa.ss.solar_system3.spin.010",
         "aa.ss.solar_system3.quantitative.040",
+        "aa.ss.solar_system3.thermal.010",
+        "aa.ss.solar_system3.energy.010",
+        "aa.ss.solar_system3.evolution.010",
+        "aa.ss.solar_system2.formation_theory.030",
+        "aa.ss.solar_system3.dust.010",
+        "aa.ss.solar_system3.radiation.010",
         "aa.ss.solar_system3.quantitative.050",
+        "aa.ss.solar_system3.phases.010",
+        "aa.ss.solar_system3.phases.020",
+        "aa.ss.solar_system3.ice_line.010",
+        "aa.ss.solar_system2.formation_theory.080",
+        "aa.ss.solar_system2.formation_theory.040",
+        "aa.ss.solar_system3.impacts.010",
+        "aa.ss.solar_system2.formation_theory.090",
         "aa.ss.solar_system3.quantitative.060",
+        "aa.ss.solar_system2.formation_theory.060",
+        "aa.ss.solar_system3.evolution.020",
+        "aa.ss.solar_system2.formation_theory.050",
         "aa.ss.sol.structure.010",
         "aa.ss.sol.structure.020",
         "aa.ss.sol.structure.030",
@@ -1553,12 +1619,38 @@
       ],
       "title": "Solar System II: Origins — Clouds and Collapse",
       "reading_url": "/aa/ss/solar_system_2/"
+    },
+    "ss_solar_system_3": {
+      "codes": [
+        "aa.ss.solar_system2.formation_theory.020",
+        "aa.ss.solar_system3.spin.010",
+        "aa.ss.solar_system3.quantitative.040",
+        "aa.ss.solar_system3.thermal.010",
+        "aa.ss.solar_system3.energy.010",
+        "aa.ss.solar_system3.evolution.010",
+        "aa.ss.solar_system2.formation_theory.030",
+        "aa.ss.solar_system3.dust.010",
+        "aa.ss.solar_system3.radiation.010",
+        "aa.ss.solar_system3.quantitative.050",
+        "aa.ss.solar_system3.phases.010",
+        "aa.ss.solar_system3.phases.020",
+        "aa.ss.solar_system3.ice_line.010",
+        "aa.ss.solar_system2.formation_theory.080",
+        "aa.ss.solar_system2.formation_theory.040",
+        "aa.ss.solar_system3.impacts.010",
+        "aa.ss.solar_system2.formation_theory.090",
+        "aa.ss.solar_system3.quantitative.060",
+        "aa.ss.solar_system2.formation_theory.060",
+        "aa.ss.solar_system3.evolution.020"
+      ],
+      "title": "Solar System III: The Protosun and Planets",
+      "reading_url": "/aa/ss/solar_system_3/"
     }
   },
   "provenance": {
     "ss": {
       "source": "support-files/aa@tj_general_info/vlo/vlo_aa_ss.qmd",
-      "sha256": "4ff58d6557d8eccfa38320b97809b7c1389a6fadb906dfa592ecc63a72114fd4"
+      "sha256": "86b9481a55a3c3310006c5c31ead565cb2a9543a9d305ef92041c1fb9f7fb873"
     },
     "x": {
       "source": "support-files/aa@tj_general_info/vlo/vlo_aa_x.qmd",

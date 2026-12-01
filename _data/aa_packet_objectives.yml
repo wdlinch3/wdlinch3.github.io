@@ -123,3 +123,27 @@ ss_solar_system_2:
   - aa.ss.solar_system2.cooling.020
   title: "Solar System II: Origins — Clouds and Collapse"
   reading_url: /aa/ss/solar_system_2/
+ss_solar_system_3:
+  codes:
+  - aa.ss.solar_system2.formation_theory.020
+  - aa.ss.solar_system3.spin.010
+  - aa.ss.solar_system3.quantitative.040
+  - aa.ss.solar_system3.thermal.010
+  - aa.ss.solar_system3.energy.010
+  - aa.ss.solar_system3.evolution.010
+  - aa.ss.solar_system2.formation_theory.030
+  - aa.ss.solar_system3.dust.010
+  - aa.ss.solar_system3.radiation.010
+  - aa.ss.solar_system3.quantitative.050
+  - aa.ss.solar_system3.phases.010
+  - aa.ss.solar_system3.phases.020
+  - aa.ss.solar_system3.ice_line.010
+  - aa.ss.solar_system2.formation_theory.080
+  - aa.ss.solar_system2.formation_theory.040
+  - aa.ss.solar_system3.impacts.010
+  - aa.ss.solar_system2.formation_theory.090
+  - aa.ss.solar_system3.quantitative.060
+  - aa.ss.solar_system2.formation_theory.060
+  - aa.ss.solar_system3.evolution.020
+  title: "Solar System III: The Protosun and Planets"
+  reading_url: /aa/ss/solar_system_3/
