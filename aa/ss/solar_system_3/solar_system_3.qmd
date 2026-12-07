@@ -58,7 +58,7 @@ Coming back to our collapsing cloud, its initial rotation may be slow, but contr
 
 Gas interactions and shocks convert organized motion into thermal energy, and radiation can carry energy away. Motions toward and away from the eventual disk plane can be damped while the system retains net angular momentum. As the cloud continues to contract, much of the surrounding material settles into a rotating, flattened distribution: the **protosolar disk**. Spin-up is part of this explanation; energy loss is part of it too.
 
-The central object and the surrounding disk now develop together. We will follow the central object first, then return to the disk. That order is for our convenience; the disk does not wait for the Sun to reach the main sequence before planets begin forming.
+The central object and the surrounding disk now develop together. We will follow the central object first, then return to the disk. This is an approximation since in reality, the disk does not wait for the Sun to reach the main sequence before planets begin forming.
 
 ![The central object and disk develop together. The branches show related processes, not equal time intervals.](images/protosolar_paths.png)
 
@@ -66,19 +66,22 @@ The central object and the surrounding disk now develop together. We will follow
 
 For much of the early cloud fragment, the temperature does not increase substantially because radiation can escape, thereby cooling the cloud as gravity compresses it. In denser regions, radiation emitted by one part of the cloud is reabsorbed by another, reradiated, and reabsorbed, *et cetera*. Whether energy escapes fast enough depends on opacity and the size of the region as well as its density. When cooling cannot keep up with compression, the temperature rises.
 
-As the central gas gets hotter, its thermal pressure increases. This can slow the rapid infall and establish an object whose pressure forces nearly balance gravity. Nearly balanced forces do not require an exactly fixed radius: the object can continue contracting slowly while radiation removes energy. This is the change of regime from the thermally unsupported cloud in Solar System II to the model we use below.
+As the central gas gets hotter, its thermal pressure increases. This can slow the rapid infall and establish an object whose pressure forces nearly balance gravity. Nearly balanced forces do not fix the radius, and the object will continue contracting slowly while radiation removes energy. This is the change of regime from the thermally unsupported cloud in Solar System II to the model we use below.
 
 The growing central object is our **protosun**. Gas can still fall onto it from its surroundings. To make a first temperature estimate, let us temporarily set aside that continuing accretion and model a fixed mass of ideal gas supported mainly by thermal pressure.
 
 ### Problem 2 {.unlisted}
 
-In this problem we are going to estimate a characteristic interior temperature of a protostar. This is a bulk energy estimate; it will not directly give the surface temperature or a precise central temperature.
+In this problem we are going to estimate a characteristic interior temperature of a protostar. This is a bulk energy estimate: we will use the fact that total thermal energy $\sim Nk_B T$ of a cloud containing $N$ particles at temperature $T$ can balance the gravitational self-energy $|U_g|\sim GM^2/R$ we found in the dimensional analysis unit.
+This work will result in very rough estimates for the average temperature of dense regions of the cloud. If these numbers turn out to disagree with observation even in a rough sense, it indicates that there are other important physical mechanisms at work that we have neglected that require further investigation.
 
-**a.** Recall $|U|\sim GM^2/R$. Use $M\sim\rho R^3$ to write this energy scale in terms of mean density $\rho$ and radius $R$.
+**a.** Use $M\sim\rho R^3$ to write the gravitational energy scale in terms of mean density $\rho$ and radius $R$.
+
+Recall that in Solar System II we defined the mean mass per particle $\bar m=\mu m_p=M/N$, where $M$ is the cloud mass and $N$ is the number of freely moving particles (molecules, atoms, ions, and free electrons, as appropriate). The logic was that if a cloud of $N$ particles has a mass $M$, then the mass for a single particle is close to $M/N$. Of course if the particles are not identical, then some will have a higher mass and others will have a lower mass than this. For our hydrogen–helium mixture, this average mass is of the same order as the proton mass. Dividing by $m_p$ gives $\mu=\frac{M}{Nm_p}$, the mean mass per freely moving particle in units of the proton mass. It is not a count of protons: free electrons contribute to $N$ even though their contribution to $M$ is negligible.
 
 **b.** Show that the particle count is $N=M/(\mu m_p)\sim\rho R^3/(\mu m_p)$. For our adopted composition, Solar System II gave $\mu=2.33$ for cold molecular gas and $\mu=0.61$ for fully ionized gas. Which is appropriate for this hot interior model, and why does ionization change the particle count?
 
-**c.** Equate the thermal energy scale $Nk_BT$ with the gravitational energy scale, ignoring coefficients of order one. Show that the characteristic temperature scale can be written in either form below.
+**c.** Equate the total thermal energy scale $Nk_BT$ of all the particles with the gravitational energy scale, ignoring coefficients of order one. Show that the characteristic temperature scale can be written in either form below.
 
 
 
@@ -123,9 +126,11 @@ Assume a fixed mass and the same density-profile shape, with $U\propto-1/R$. Rad
 
 **c.** Explain how the object can lose total energy while its temperature rises. Why does this calculation require slow contraction with nearly balanced pressure and gravity, rather than the initial rapid free fall?
 
-As the central temperature rises, nuclear reactions become possible. A young solar-mass star passes through a **T Tauri** phase before it settles onto the main sequence; it can still interact with a disk and drive outflows. The **zero-age main sequence**, or **ZAMS**, marks the start of sustained core hydrogen fusion supplying approximately the energy radiated by the star. A solar-mass star takes tens of millions of years to reach this stage. The exact path requires a stellar model, beyond our present estimates. Sustained fusion changes the energy supply: the star need no longer rely primarily on contraction to replace the energy it radiates. Thermal pressure still provides support against gravity.
+In Problem 2, our solar-mass model at twice the Sun’s radius had a characteristic temperature scale of about 7 million kelvin. The contraction considered here would halve that radius and double the temperature scale to about 14 million kelvin. Our calculation does not predict the core temperature precisely, but it suggests why the protosun must shrink to a size comparable to the present Sun before hydrogen fusion can sustain its luminosity.
 
-We will have a whole packet on the Sun next. There we will study the Sun we observe today, including its structure and energy supply. For now, we have followed the central object far enough to understand how a contracting protosun can become a main-sequence star.
+During its approach to the main sequence, a young solar-mass star passes through a **T Tauri** phase, interacting with its surrounding disk and driving outflows. As contraction raises the core temperature, hydrogen fusion contributes increasingly to the energy supply. Less of the radiated energy must then come from contraction, and contraction slows. The **zero-age main sequence**, or **ZAMS**, marks the beginning of the stage when sustained core hydrogen fusion supplies essentially all the energy radiated by the star. Thermal pressure still provides support against gravity; fusion replenishes the energy lost through radiation.
+
+A solar-mass star takes tens of millions of years to reach this stage. Its exact path requires a stellar model, beyond our present estimates, which we will discuss in future work on stellar evolution. Our next packet will examine the Sun we observe today, including its structure and energy supply. For now, we have followed the central object far enough to understand how a contracting protosun becomes a main-sequence star. Let us return to the surrounding disk, where planet formation is already underway.
 
 ## Planetary Formation: Condensation, Accretion, and Coalescence
 
@@ -134,9 +139,9 @@ We will have a whole packet on the Sun next. There we will study the Sun we obse
 Let us turn our attention to the rest of the fledgling solar system. Recall that our giant molecular cloud had trace amounts of dust strewn throughout a sea of hydrogen and helium gas. These grains of dust give rise to two important effects:
 
 - They absorb and reradiate light. When radiation escapes, dust can help remove thermal energy from the gas with which it exchanges energy. In an **optically thick** region, radiation at the wavelengths carrying away energy is likely to be absorbed or scattered before escaping. Energy takes a less direct route out, making cooling less efficient.
-- They can act as seeds for **condensation**. On Earth, water vapor can condense onto tiny airborne particles, forming cloud droplets. These particles act as **condensation nuclei**: surfaces on which droplets can begin to grow. [1](https://science.nasa.gov/kids/earth/how-do-clouds-form/) Interstellar grains can similarly provide surfaces on which material condenses as the disk cools. As the disk cools, different materials can become stable solids. Some material also survives from earlier grains.
+- They can act as seeds for **condensation**. On Earth, water vapor can condense onto tiny airborne particles, forming cloud droplets. These particles act as **condensation nuclei**: surfaces on which droplets can begin to grow [\[1\]](https://science.nasa.gov/kids/earth/how-do-clouds-form/). Interstellar grains can similarly provide surfaces on which material condenses as the disk cools. As the disk cools, different materials can become stable solids. Some material also survives from earlier grains.
 
-Small grains can stick through contact forces and grow into aggregates. The route from dust to kilometer-scale **planetesimals** is more complicated than simply sticking at every collision: collisions can also bounce or break aggregates apart. Once substantial bodies exist, gravity can help gather additional material. More mass means more attraction, so more mass, *et cetera*. Gathering additional material is **accretion**; gravity becomes increasingly important as bodies grow. Collisions and merging among growing bodies can build **protoplanets**. A grain also collects material simply by sweeping through its surroundings. The short dust-growth exercise below explores this geometrically. Its optional calculus extension is in Supplemental Material (Problem 10).
+Small grains can stick through contact forces and grow into aggregates. The route from dust to kilometer-scale **planetesimals** is more complicated than simply sticking at every collision, as collisions can also bounce or break aggregates apart. Once substantial bodies exist, gravity can help gather additional material. More mass means more attraction, so more mass, *et cetera*. Gravity becomes increasingly important as bodies grow, and collisions and merging among growing bodies can build **protoplanets**. A grain also collects material simply by sweeping through its surroundings. The short dust-growth exercise below explores this geometrically. Gathering additional material in these ways is called **accretion**.
 
 To recapitulate: We started with a giant molecular cloud containing dense regions that could contract. The material forming our system had angular momentum, and a disk developed around a growing central object. Meanwhile, condensation and growth in the disk supplied the solid building blocks of planets. These processes overlap in time.
 
@@ -145,9 +150,9 @@ To recapitulate: We started with a giant molecular cloud containing dense region
 
 A larger grain encounters more material, but does its radius necessarily grow faster? Consider a spherical grain of radius $a$ and constant solid density $\rho_{\rm grain}$. It moves at a constant relative speed $v$ through much smaller dust particles with uniform mass density $\rho_{\rm dust}$. This second density is the mass of available dust per volume of surrounding space; it is very different from the density of the solid grain itself.
 
-Assume all the encountered dust sticks, and neglect gravity, fragmentation, depletion, and changes in relative speed. In a short time $\Delta t$, the grain sweeps out a small cylinder. By our assumptions, all the dust mass in this cylinder is accumulated into an additional small mass $\Delta m$. 
+Assume the grain remains spherical as the collected material is redistributed over its surface. Assume all the encountered dust sticks, and neglect gravity, fragmentation, depletion, and changes in relative speed. In a short time $\Delta t$, the grain sweeps out a small cylinder. By our assumptions, all the dust mass in this cylinder is accumulated into an additional small mass $\Delta m$.
 
-**a.** Draw a picture of the situation sketched above. Express the cross-sectional area in terms of $a$ and length in terms of $v$ and $\Delta t$. Show that the collected in this short time is given by 
+**a.** Draw a picture of the situation sketched above. Express the cross-sectional area in terms of $a$ and length in terms of $v$ and $\Delta t$. Show that the mass collected in this short time is given by
 
 
 $$
@@ -157,7 +162,7 @@ $$
 
 If the grain's radius doubles, by what factor does its mass-collection rate change?
 
-**b.** Show that a thin added layer of thickness $\Delta a$ has approximate volume $4\pi a^2\Delta a$. Compare the collected mass with the mass needed for this layer. Does the radius grow faster as the grain gets larger under these assumptions? Explain why a growing mass-collection rate need not imply a growing radius-growth rate.
+**b.** Show that a thin added layer of thickness $\Delta a$ has approximate volume $4\pi a^2\Delta a$. Compare the collected mass with the mass needed for this layer. Does the radius grow faster as the grain gets larger under these assumptions? Explain why a growing mass-collection rate need not imply an increasing radius-growth rate.
 
 The calculus version of this argument is in Supplemental Material (Problem 10).
 
@@ -177,17 +182,18 @@ $$
 
 We will use $r_0=1$ AU; $T_0$ is then the temperature at that reference distance. The exponent tells us how rapidly temperature falls, but does not determine the temperature at 1 AU.
 
-For a steady, thin accretion disk, well outside its inner edge, the effective radiating temperature associated with viscous heating scales as $r^{-3/4}$. We will use that result without deriving it here. [2](https://www.cambridge.org/core/books/abs/accretion-power-in-astrophysics/accretion-discs/A672EFE9CB181512B0E38B0F3DF21431) A disk's interior can be warmer than its radiating surface. For this exercise we adopt the same exponent in a simplified temperature model; we are not calculating that vertical structure. Let the viscous component be 350 K at 1 AU. This is a stipulated example of an accretion-energy input, not a measured temperature of the early Solar System; a different accretion rate would change it.
+For a steady, thin accretion disk, well outside its inner edge, the effective radiating temperature associated with viscous heating scales as $r^{-3/4}$ [\[2\]](https://www.cambridge.org/core/books/abs/accretion-power-in-astrophysics/accretion-discs/A672EFE9CB181512B0E38B0F3DF21431). We will use that result without deriving it here. A disk's interior can be warmer than its radiating surface. For this exercise we adopt the same exponent in a simplified temperature model. As a stipulated example of an accretion-energy input, let us take the viscous component to be 350 K at 1 AU.
 
-We can work out the irradiation exponent ourselves. First we need to ask how the star's energy is spread over space. The relevant quantity is energy received **per unit area per unit time**, called **energy flux**, measured in W/m$^2$. This lets us compare what equal-sized patches receive at different distances.
+We can work out the irradiation exponent ourselves. First we need to ask how the star's energy is spread over space. The relevant quantity is energy received **per unit area per unit time**, called **energy flux**, measured in W/m$^2$. This lets us compare what equal-sized patches receive at different distances. (Watt is the SI unit of rate of change of energy; it is defined as one Joule per second: W = J/s.)
 
 ### Problem 5 — Two Sources of Disk Energy {.unlisted}
 
 **a.** Imagine a star radiating the same total power in all directions. In one second it emits energy $E_1$. That energy passes through an imaginary sphere of radius $r$, with area $4\pi r^2$. How much energy passes through each square meter in that second? What fraction of this energy per square meter reaches an otherwise identical patch at $2r$? Explain the connection with the inverse-square dependence you encountered in gravitation.
 
-**b.** The **Stefan–Boltzmann law** says that an ideal blackbody radiates power per unit area $F_{\rm emitted}=\sigma_{\rm SB}T^4$. We will study this law in the spectroscopy unit and use it in the Sun packet too. [3](https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum) Suppose absorbed and emitted power balance, and the absorption and emitting-area factors remain the same at every radius. Combine this law with your result from part a to find $q$ for irradiation. What happens to the equilibrium temperature if the distance doubles?
+**b.** The **Stefan–Boltzmann law** says that an ideal blackbody radiates power per unit area $F_{\rm emitted}=\sigma_{\rm SB}T^4$ [\[3\]](https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum). We will study this law in the spectroscopy unit and use it in the Sun packet, but you can just take it as a given for now. Suppose absorbed and emitted power balance, and the absorption and emitting-area factors remain the same at every radius. Combine this law with your result from part a to find $q$ for irradiation. What happens to the equilibrium temperature if the distance doubles?
 
-**c.** To give this irradiation model a physical scale, consider a small spherical blackbody exposed to a solar-luminosity star. At 1 AU the incoming flux is approximately $1.36\times10^3$ W/m$^2$. The sphere intercepts light over area $\pi a^2$ and radiates over its whole area $4\pi a^2$. Use $\sigma_{\rm SB}=5.67\times10^{-8}$ W m$^{-2}$ K$^{-4}$ to estimate its equilibrium temperature. Round to two significant figures and use this as $T_{0,\rm irr}$ in our illustrative model. A real disk's illumination and opacity alter this normalization; we are using the spherical absorber as a transparent reference calculation, not claiming that every part of a disk sees unobstructed starlight.
+**c.** To give this irradiation model a physical scale, consider a small spherical blackbody exposed to a solar-luminosity star. At 1 AU the incoming flux is approximately $1.36\times10^3$ W/m$^2$. (We will calculate this in the next unit.) The sphere intercepts light over area $\pi a^2$ and radiates over its whole area $4\pi a^2$. Use $\sigma_{\rm SB}=5.67\times10^{-8}$ W m$^{-2}$ K$^{-4}$ to estimate its equilibrium temperature. Round to two significant figures and use this as $T_{0,\rm irr}$ in our illustrative model.
+
 
 **d.** Write both component profiles. Plot them from 0.3 to 55 AU in [Desmos](https://www.desmos.com/calculator) or Python, using logarithmic axes. With $x=\log_{10}(r/\mathrm{AU})$ and $y=\log_{10}(T/\mathrm{K})$, what slope does each component have? Explain why the larger exponent produces a steeper decrease.
 
@@ -201,23 +207,26 @@ $$
 
 
 
-Each component is the temperature that its source alone would produce within our approximation. We supply this combination rather than asking you to derive radiation transport through a disk. The fourth powers add because the energy inputs add; temperatures themselves do not add. [4](https://arxiv.org/pdf/astro-ph/0602217)
+Each component is the temperature that its source alone would produce within our approximation. We supply this combination rather than asking you to derive radiation transport through a disk. The fourth powers add because the energy inputs add; temperatures themselves do not add [\[4\]](https://arxiv.org/pdf/astro-ph/0602217).
 
 **e.** Add the combined curve to your plot. Estimate where the components are equal. Which source contributes more inward of that radius, and which contributes more outward? At equal component temperatures, how does the combined temperature compare with either one alone? Explain why one straight-line fit to the whole combined curve would hide something useful.
+
+**A note on this problem's origin.** Problem 5 was inspired in part by the disk-temperature model in [Schoonenberg, Ormel, and Krijt (2018), §2.2 and Figure 1](https://doi.org/10.1051/0004-6361/201834047). While developing the exercise, we realized that the paper's stated temperature model and plotted curves were not consistent with one another. We therefore constructed our own simplified example, with the assumptions and temperature normalizations given explicitly in Problem 5. An optional challenge at the end of this packet invites you to investigate the discrepancy.
 
 ## The Ice Line and Planetary Materials
 
 As you just noticed, temperature depends on position in our disk model. But what temperature permits water ice to persist? Let us first connect this question with the water you know from chemistry and everyday experience.
 
-A **phase diagram** shows which state of a substance is favored at different temperatures and pressures. Curves separate regions; on a boundary, the adjoining phases can coexist in equilibrium. We will return to this way of reading a graph for hydrogen inside Jupiter. [5](https://openstax.org/books/chemistry/pages/10-4-phase-diagrams)
+Recall that the phases of matter refer to states like solid, liquid, gas, and plasma. A **phase diagram** shows which state of a substance is favored at different temperatures and pressures [\[5\]](https://openstax.org/books/chemistry/pages/10-4-phase-diagrams). Curves separate regions; on a boundary, the adjoining phases can coexist in equilibrium. For example, on the water–ice boundary, water can freeze into ice at the same rate ice is melting into water. We will return to this way of reading a graph for hydrogen inside Jupiter.
 
 ![Water phase diagram with regions A, B, C, a marked triple point, and atmospheric pressure.](images/water_phase_overview.png)
 
-*Figure 1. An overview of ordinary water's phase diagram. Temperature is in degrees Celsius and pressure is logarithmic. The curve near 0°C slopes slightly to the left, although it appears nearly vertical at this scale. The plot stops below pressures requiring other forms of ice. Boundaries are calculated from IAPWS relations. [6](https://iapws.org/technical-guidance/release/MeltSub) [7](https://iapws.org/technical-guidance/release/Supp-sat)*
+*Figure 1. An overview of ordinary water's phase diagram \[[6](https://iapws.org/technical-guidance/release/MeltSub),[7](https://iapws.org/technical-guidance/release/Supp-sat)\]. Temperature is in degrees Celsius and pressure is logarithmic. The curve near 0°C slopes slightly to the left, although it appears nearly vertical at this scale. The plot stops below pressures requiring other forms of ice. Boundaries are calculated from IAPWS relations.*
 
 ### Problem 6 — Where Can Ice Persist? {.unlisted}
 
-**a.** Phases of matter include gas, liquid, and solid. (For water, these have the names vapor, liquid, and ice.) Using your intuition and graph reading skills, identify the phases in regions A, B, and C. (Think; don't be lazy and just look it up!)
+**a.** Phases of matter include gas, liquid, and solid. (For water, these have the names vapor, liquid, and ice.) Using your intuition and graph reading skills, identify the phases in regions A, B, and C. (Think; don't just look it up.)
+
 Follow the atmospheric-pressure line as temperature increases: approximately where does water melt, and where does it boil? Why is the marked meeting point called the **triple point**? What does the nearly vertical boundary near 0°C tell you about how the melting temperature changes with pressure over the displayed range? Is liquid water an equilibrium phase below the triple-point pressure?
 
 Now return to our disk. The familiar 273 K freezing point concerns liquid water at roughly atmospheric pressure ($P\approx 100\ \mathrm{kPa}$), as you should verify with the phase diagram. At the much lower pressures we consider, water exchanges directly between vapor and ice. Ice can **sublime**, passing directly into vapor, even below 273 K.
@@ -228,9 +237,9 @@ For our dilute mixture, we need the **partial pressure of water vapor**: the con
 
 *Figure 2. The low-pressure ice–vapor boundary, enlarged for this exercise. Unlike the overview, the temperature axis is in kelvin. Pressure is logarithmic: each major step is a factor of ten. [6](https://iapws.org/technical-guidance/release/MeltSub)*
 
-**b.** Consider water-vapor partial pressures from $10^{-5}$ to $10^{-4}$ Pa, a representative range motivated by a simple planet-forming disk model. [8](https://arxiv.org/pdf/2111.01475) This is a model-based range, not a measurement of the ancient solar nebula or a universal disk pressure. Draw a horizontal line at each endpoint and read its intersection with the ice–vapor boundary. What temperature interval do you obtain? Does higher water-vapor pressure allow ice to persist at higher or lower temperature? Explain why 273 K would answer a different phase-change question.
+**b.** Consider water-vapor partial pressures from $10^{-5}$ to $10^{-4}$ Pa, a representative range motivated by a simple planet-forming disk model \[[8](https://arxiv.org/pdf/2111.01475)\]. Draw a horizontal line at each endpoint and read its intersection with the ice–vapor boundary. What temperature interval do you obtain? Does higher water-vapor pressure allow ice to persist at higher or lower temperature? Explain why 273 K would answer a different phase-change question.
 
-**c.** Carry both temperatures to your disk graph from Problem 5. Draw horizontal temperature lines, find their intersections with the **combined** curve, and read the radii. Mark the corresponding interval of possible **water ice-line**, or **snow-line**, radii. For either chosen pressure, on which side of its ice line can ice persist? Treat each pressure as a fixed local scenario; we are not deriving a pressure profile across the disk.
+**c.** Carry both temperatures to your disk graph from Problem 5. Draw horizontal temperature lines, find their intersections with the **combined** curve, and read the radii. Mark the corresponding interval of possible **water ice-line**, or **snow-line**, radii. For either chosen pressure, on which side of its ice line can ice persist?
 
 **d.** Suppose the combined disk temperature at every radius decreases by a factor of two, while the two pressure scenarios remain fixed. Predict which way the ice line moves, then estimate the new interval of radii. In a real evolving disk, pressure changes too; here we isolate the temperature effect.
 
@@ -248,7 +257,7 @@ There is another kind of sorting within a growing planet. Impacts release energy
 
 Let's estimate how much energy an arriving planetesimal can supply. Treat a planetary embryo—a growing protoplanet—as a sphere of mass $M$ and radius $R$. A much smaller body of mass $m$ approaches from rest far away in the isolated two-body approximation. Ignore an atmosphere and the Sun for this calculation.
 
-**a.** Use the gravitational energy change to find the kinetic energy of the impactor just before it reaches the surface. Express the energy **per unit impactor mass** in terms of escape speed.
+**a.** Use the gravitational energy change to find the kinetic energy of the impactor just before it reaches the surface. Express the energy **per unit impactor mass** in terms of escape speed, and comment on what this means about the speed of the impactor. Should this result have been "obvious" from the outset?
 
 **b.** Consider a protoplanet with $M=6.0\times10^{23}$ kg and $R=3.4\times10^6$ m. Before calculating its impact-energy scale, express its mass in Earth masses and Moon masses, and its radius in Earth radii and Moon radii. Use $M_\oplus=6.0\times10^{24}$ kg, $M_{\rm Moon}=7.35\times10^{22}$ kg, $R_\oplus=6.4\times10^6$ m, and $R_{\rm Moon}=1.74\times10^6$ m. Describe the size of the object you are modeling. Then find its escape speed and impact energy per unit impactor mass, using $G=6.67\times10^{-11}\ \mathrm{m^3\,kg^{-1}\,s^{-2}}$.
 
@@ -262,13 +271,13 @@ The available gas does not remain indefinitely. Accretion into the central objec
 
 The remaining bodies continue to interact. Collisions can merge bodies or break them apart, and gravitational encounters can change their orbits. A moving planet can transfer orbital energy to a smaller body or take orbital energy from it. Spacecraft use this same mechanism in a **gravitational assist**.
 
-Let us see how it works in a simplified setting. We use a local inertial frame approximately at rest with respect to the Sun, neglecting the Sun's influence over the short encounter. Compare incoming and outgoing states far enough from the planet that its contribution to the small body's potential energy is negligible in both, but still local on the scale of the planet's solar orbit. Momentum and kinetic energy of the isolated pair are then conserved between those states. During the encounter, kinetic and gravitational potential energy exchange.
+Let us see how it works in a simplified setting. We use a local inertial frame approximately at rest with respect to the Sun, neglecting the Sun's influence over the short encounter. Compare incoming and outgoing states far enough from the planet that its contribution to the small body's potential energy is negligible in both, but still local on the scale of the planet's solar orbit. Momentum and kinetic energy of the isolated pair are then conserved between those states. During the encounter, kinetic and gravitational potential energy are exchanged.
 
 ![Signed one-dimensional velocities before and after an idealized encounter: the planet moves right, the small body initially moves left, and the outgoing body moves right.](images/gravity_assist_signed.png)
 
 *Figure 3. The arrows show incoming and outgoing velocity components, not a path through the planet. A real gravitational encounter bends around it in space. We idealize that deflection as a full reversal in the center-of-mass frame, which is nearly the planet's frame when the planet is much more massive. I am happy to discuss the higher-dimensional problem if you would like to ask.*
 
-Choose rightward as positive. Let $V$ and $u$ be the initial signed velocity components of the planet of mass $M$ and the small body of mass $m$, respectively. In the pictured encounter $V>0$ and $u<0$. Its negative sign is already part of $u$; we do not insert another minus sign into its momentum.
+Choose rightward as positive. Let $V$ and $u$ be the initial signed velocity components of the planet of mass $M$ and the small body of mass $m$, respectively. In the pictured encounter $V>0$ and $u<0$.
 
 We met the **center-of-mass frame** in Astrodynamics III. The pair's center of mass moves at
 
@@ -280,23 +289,23 @@ $$
 
 
 
-Subtract this velocity to describe motion in the CM frame; add it back to return to the Sun's frame. In our idealized elastic one-dimensional encounter, each body reverses its velocity in the CM frame. The small body's speed in that frame is unchanged, even though its speed in the Sun's frame can change. Supplemental Material (Problem 11) guides you through deriving this reversal and the exact finite-mass scattering equation.
+Generally, $V_{\rm CM}>0$ because $M\gg m$ and $V$ is positive. (What would happen to the planet if $V=0$?) To describe motion in the CM frame, we subtract this velocity, and to return to the Sun's frame, we add it back. In our idealized elastic one-dimensional encounter, each body reverses its velocity in the CM frame. The small body's speed in that frame is unchanged, even though its speed in the Sun's frame can change. Supplemental Material (Problem 11) guides you through deriving this reversal and the exact finite-mass scattering equation.
 
 ### Problem 8 — Scattering by a Moving Planet {.unlisted}
 
-**a.** The small body's incoming CM-frame velocity is $u-V_{\rm CM}$. Reverse its sign and transform back to the Sun's frame. Show that $u'=2V_{\rm CM}-u$. Why does $M\gg m$ allow us to use $V_{\rm CM}\approx V$, giving $u'\approx2V-u$? For the pictured signs, interpret the outgoing direction and calculate both the change in **velocity**, $u'-u$, and the change in **speed**, $|u'|-|u|$.
+**a.** The small body's incoming CM-frame velocity is $u-V_{\rm CM}$. Reverse its sign and transform back to the Sun's frame. Show that $u'=2V_{\rm CM}-u$. Argue that $M\gg m$ allows us to use $V_{\rm CM}\approx V$, and use it to simplify your result to $u'\approx2V-u$. For the pictured signs, interpret the outgoing direction and calculate both the change in **velocity**, $u'-u$, and the change in **speed**, $|u'|-|u|$.
 
 **b.** For $u<0$ and $V>0$, the small body gains rightward momentum. Use momentum conservation to determine the sign of the planet's velocity change and explain why it can be very small. From which body's orbital energy does the small body's energy gain come? Explain why unchanged speed in the CM frame does not imply unchanged kinetic energy in the Sun's frame.
 
-**c.** Consider a Jupiter-like planet orbiting a star of one solar mass at an orbital radius of 5.2 AU. Calculate the planet's circular orbital speed using $V=\sqrt{GM_\odot/r}$. Because $M\gg m$, use this as an approximation to $V_{\rm CM}$; we are not assuming that the pair's CM follows an exactly circular orbit. Take $u=-5.0$ km/s along our axis and estimate $u'$. Compare its outgoing speed with the solar escape speed at 5.2 AU. Does the encounter leave the body bound to the Sun in this idealized example? Use $GM_\odot=1.327\times10^{20}$ m$^3$/s$^2$ and $1$ AU $=1.496\times10^{11}$ m.
+**c.** Consider a Jupiter-like planet orbiting a star of one solar mass at an orbital radius of 5.2 AU. Calculate the planet's circular orbital speed using $V=\sqrt{GM_\odot/r}$. Because $M\gg m$, use this as an approximation to $V_{\rm CM}$. Take $u=-5.0$ km/s along our axis and estimate $u'$. Compare its outgoing speed with the solar escape speed at 5.2 AU. Does the encounter leave the body bound to the Sun in this idealized example? Use $GM_\odot=1.327\times10^{20}$ m$^3$/s$^2$ and $1$ AU $=1.496\times10^{11}$ m.
 
-**d.** Does every encounter increase a small body's speed? Use the same approximate relation with an incoming body moving rightward at $u=3V$. Interpret its outgoing direction and speed. Explain why “scattered outward” does not necessarily mean “escaped from the Solar System.”
+**d.** Does every encounter increase a small body's speed? Use the same approximate relation with a small body approaching from behind the planet, moving rightward at $u=3V$. Interpret its outgoing direction and speed. Explain why “scattered outward” does not necessarily mean “escaped from the Solar System.”
 
 ### Redistributing the Remaining Bodies
 
 Encounters with the giant planets sent some material inward, some onto distant bound orbits, and some out of the Solar System altogether. These outcomes help explain why the small bodies do not all remain where they formed.
 
-The **Kuiper belt** contains remnants of the outer disk, with an orbital structure shaped strongly by Neptune and the planets' migration. Its scattered population includes bodies sent onto elongated, inclined orbits. The **Oort cloud** is a different reservoir: objects scattered onto very distant bound orbits could have their orbits further altered by passing stars and the Galaxy's gravitational influence. This helps build a broadly surrounding cloud rather than a thin planetary disk. Oort-cloud bodies remain bound to the Sun; they are not the objects that escaped entirely. [9](https://science.nasa.gov/solar-system/kuiper-belt/facts/) [10](https://science.nasa.gov/solar-system/oort-cloud/facts/)
+The **Kuiper belt** \[[9](https://science.nasa.gov/solar-system/kuiper-belt/facts/)\] contains remnants of the outer disk, with an orbital structure shaped strongly by Neptune and the planets' migration. Its scattered population includes bodies sent onto elongated, inclined orbits. The **Oort cloud** \[[10](https://science.nasa.gov/solar-system/oort-cloud/facts/)\] is a different reservoir: objects scattered onto very distant bound orbits could have their orbits further altered by passing stars and the Galaxy's gravitational influence. This helps build a broadly surrounding cloud rather than a thin planetary disk. Oort-cloud bodies remain bound to the Sun; they are not the objects that escaped entirely.
 
 By the time the Sun reaches the main sequence, much of the early disk evolution has already occurred. Planetary assembly and orbital evolution can continue afterward. The familiar Solar System is the result of this overlapping history, followed by billions of years of further change.
 
@@ -337,6 +346,18 @@ $$
 
 
 Recover $u'\approx2V-u$ for $M\gg m$. Do the same for the planet and show that its recoil is $V'-V=2m(u-V)/(m+M)$. Interpret the recoil sign for the pictured encounter. This is the elastic 1D scattering relation; it does not determine the deflection angle of a general gravitational encounter.
+
+### Problem 12: Checking a Published Model {.unlisted}
+
+Published research can contain mistakes, and the mathematics you already know can help you identify them.
+
+Read §2.2 and examine Figure 1 and Table 1 of [Schoonenberg, Ormel, and Krijt (2018)](https://doi.org/10.1051/0004-6361/201834047). An [open author manuscript](https://arxiv.org/abs/1810.02370) is also available. In Figure 1, read the blue temperature curves against the **right-hand axis**, in kelvin. The left-hand axis describes gas surface density.
+
+**a.** Using the paper's temperature power laws and its normalizations from Table 1, calculate the distance at which the viscous-heating and irradiation components have equal temperatures. Use the paper's values, which differ from those in Problem 5.
+
+**b.** Estimate the same crossing distance directly from Figure 1. Are the calculation and figure consistent? Explain whether ordinary uncertainty in reading the graph could account for the difference.
+
+**c.** What does your comparison establish? Can you determine from this check alone whether the problem lies in the written equations, the listed parameters, or the plotted figure?
 
 ## References
 
