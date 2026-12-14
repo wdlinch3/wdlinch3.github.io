@@ -1,6 +1,8 @@
 title: William D. Linch III
 
 exclude:
+  - aa/ss/sun/sun.qmd
+  - aa/ss/sun/SOURCE.md
   - aa/ss/solar_system_3/solar_system_3.qmd
   - aa/ss/solar_system_3/SOURCE.md
   - aa/ss/solar_system_2/solar_system_2.qmd
