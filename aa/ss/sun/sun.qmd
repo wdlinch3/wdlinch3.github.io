@@ -1,0 +1,541 @@
+---
+title: "Sun"
+format:
+  html:
+    theme: darkly
+    css: ../../../assets/css/aa_packet_theme.css
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+    toc-expand: true
+    code-tools: false
+    output-file: index.html
+execute:
+  enabled: false
+---
+
+<nav class="packet-nav" aria-label="Packet navigation">
+<a href="/aa/ss/2026-2027/">AA:SS class page</a>
+<a href="/aa/assignments/ss_sun.zip">Download assignment (.zip)</a>
+<a href="/">Home</a>
+</nav>
+
+In the previous section, we explored the ideas leading to the standard model for the formation and evolution of the solar system. In doing so, we were able to account for many of the gross structural features of the solar system such as
+
+* a small number of well-separated planets revolving to within seven degrees of the ecliptic with most rotating in the same direction (in agreement with their revolution)
+* differentiation of planetary composition and inner planets of terrestrial type and outer ones of jovian type
+* the existence of two circumstellar rings (main and Kuiper belts) and a circumstellar spherical shell (Oort cloud)
+* the mini-solar system structure of the jovian planets
+
+We will return to study the planets and their features in more detail, but first we turn our attention to the most glaring omission in this list: the Sun.
+
+In Solar System III, we followed the protosun as it contracted toward the main sequence. Let us now take a step back and study those features of the Sun that we can deduce from observation.
+
+## Outline
+
+- **Physical quantities with Astropy** — constants, units, conversions, and unit errors (Problem 0).
+- **Gross features**
+  - **Size, distance, and mass** — estimating the Sun’s radius, mass, and mean density (Problems 1–2).
+  - **Luminosity and temperature** — thermal radiation; the blackbody model; energy, power, and flux; radiation from the Sun’s surface to Earth; reviewing our estimates (Problem 3).
+  - **Rotation** — differential rotation and tracking sunspots (Problem 4).
+- **Structure of the Sun** — interior and atmospheric layers, temperature profiles, and density (Problem 5).
+  - **Solar wind** — escape speed, thermal motion, and mass loss (Problem 6).
+- **Energy generation** — testing gravitational contraction as an energy source (Problem 7).
+  - **Nuclear fusion** — mass and energy, particle lists, rest energies, fusion energy, and the Sun’s fuel supply (Problems 8–11).
+
+> ### Problem 0: Physical quantities with Astropy {.unlisted}
+>
+> Just as NumPy provides tools for numerical calculations and pandas provides tools for working with data, **Astropy** provides tools for astronomy. We will begin with two of its modules: [`astropy.constants`](https://docs.astropy.org/en/stable/constants/index.html), which contains physical constants, and [`astropy.units`](https://docs.astropy.org/en/stable/units/quantity.html), which lets us calculate with units.
+>
+> A physical quantity consists of a numerical value and a unit. For example, a distance might be 12 kilometers. Astropy keeps these together so that units participate in the calculation.
+>
+> Run this code:
+>
+> ```python
+> from astropy import units as u
+>
+> distance = 12 * u.km
+> print(distance)
+> ```
+>
+>
+> Multiplying a number by an Astropy unit creates a **quantity**. Here, `u` is a short name for the units module, and `u.km` represents kilometers.
+>
+> **a. Inspect a physical constant.** Boltzmann’s constant, $k_B$, connects temperature with particle energy. Import it and print it:
+>
+> ```python
+> from astropy.constants import k_B
+>
+> print(k_B)
+> ```
+>
+> What numerical value and units does Astropy report?
+>
+> Constants already come equipped with units. You can inspect their numerical values and units separately:
+>
+> ```python
+> print(k_B.value)
+> print(k_B.unit)
+> ```
+>
+> Keep the complete quantity when calculating so that Astropy can track its units.
+>
+> **b. Convert units.** The method `.to()` expresses a quantity in another compatible unit. For example:
+>
+> ```python
+> print(distance.to(u.m))
+> ```
+>
+> Import the Sun’s radius, `R_sun`, from `astropy.constants`. Print it, then express it in kilometers using `.to(u.km)`.
+>
+> Does changing the unit change the physical size of the Sun?
+>
+> **c. Create and combine your own quantities.** Create a quantity called `travel_time` representing four minutes:
+>
+> ```python
+> travel_time = 4 * u.min
+> ```
+>
+> Using the `distance` defined above, calculate and print:
+>
+> ```python
+> speed = distance / travel_time
+> print(speed)
+> ```
+>
+> What units does the result have? Convert the speed to meters per second using:
+>
+> ```python
+> print(speed.to(u.m / u.s))
+> ```
+>
+> Check the result by converting the distance and time yourself.
+>
+> **d. Simplify units.** Consider the ratio of two lengths:
+>
+> ```python
+> ratio = (3 * u.km) / (500 * u.m)
+> print(ratio)
+> ```
+>
+> Both lengths have the same physical dimension, so their ratio should be dimensionless. Astropy may initially retain the different units. The method `.decompose()` reduces units to their base units and cancels them where possible:
+>
+> ```python
+> print(ratio.decompose())
+> ```
+>
+> Explain the result in words: how many lengths of 500 meters fit into 3 kilometers?
+>
+> Now predict the result of the following calculation before running it:
+>
+> ```python
+> area = (2 * u.m) * (30 * u.cm)
+> print(area.to(u.m**2))
+> ```
+>
+> **e. Diagnose a missing unit.** Run this code in its own cell:
+>
+> ```python
+> length = 3 * u.km
+> print(length + 500)
+> ```
+>
+> Astropy raises a `UnitConversionError`. Read the final line of the error message. The number `500` has no unit attached, so Astropy cannot interpret it as a length to add.
+>
+> Suppose the intended additional length was 500 meters. Repair the calculation by attaching the appropriate unit, and express the total in kilometers.
+>
+> **f. Diagnose incompatible units.** Run this code in its own cell:
+>
+> ```python
+> print(length.to(u.s))
+> ```
+>
+> The final line of the error explains that kilometers measure length and seconds measure time; they are not convertible.
+>
+> Suppose you meant to calculate the speed needed to travel this length in 20 seconds. Define that time as an Astropy quantity, replace the attempted conversion with the appropriate calculation, and express your answer in meters per second.
+
+# Gross features
+
+**Assigned reading:** [§15.1, The Structure and Composition of the Sun](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun), through “The Layers of the Sun beneath the Visible Surface.” Use Table 15.1 when checking the quantities in Problems 1–2.
+
+We begin, as we did with our study of the solar system, by familiarizing ourselves with the gross features of the Sun.
+
+## Size, distance, and mass
+
+> ### Problem 1 {.unlisted}
+> In class, we discussed how to use angular size and known distance to work out absolute size.
+>
+> a. We also mentioned that the Sun and the moon both have an angular size  of \_\_\_\_\_\_ degrees.
+>
+> b. The Sun is at a distance $r=1\,\mathrm{au}$ from us which is equivalent to \_\_\_\_\_\_\_\_\_ `km`.
+>
+> c. From this and the formula $diameter\approx\frac{2\pi}{360^\circ}\alpha r$ (with $\alpha$ in degrees), show that the Sun has a radius of approximately $650,000\,\mathrm{km}$.
+>
+> d. Reuse the solar radius retrieved from `astropy.constants` in Problem 0b, and calculate how many Suns would fit in $1\,\mathrm{au}$.
+>
+> e. Since the radius of Earth is $R_\oplus=6,400\,\mathrm{km}$ this means $R_\odot=$ \_\_\_\_\_\_\_\_\_ $R_\oplus$.
+
+> ### Problem 2 {.unlisted}
+> The mass of the Sun can be determined from Newton’s laws. Recall that $GM = {4\pi^2}\frac{r^3}{P^2}$ where $G=6.7\times10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$ is the gravitational constant, $M$ is the mass of the principal (in this case the Sun), $r$ is the radius of the orbit of the secondary, and $P$ is the period of the orbit.
+>
+> a. Use what you know about our orbit around the Sun to confirm that the mass of the Sun is $M_\odot = 2.0\times 10^{30}\,\mathrm{kg}$.
+>
+> b. Using that the mass of the Earth is $M_\oplus = 6.0\times 10^{24}\,\mathrm{kg}$, the mass of the Sun is about \_\_\_\_\_\_\_\_\_\_\_\_ times the mass of the Earth.
+>
+> c. Calculate the **average mass density** of the Sun. Check this from [Astronomy 2e, Table 15.1](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun) and compare this to the densities of the planets in [Appendix F, Table F1](https://openstax.org/books/astronomy-2e/pages/f-physical-and-orbital-data-for-the-planets). Explain in what sense it is large or small by comparing the value to the density of water.
+
+## Luminosity and Temperature
+
+**Assigned reading:** [§5.2, The Electromagnetic Spectrum](https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum), beginning with “Radiation and Temperature”: the thermal-radiation discussion, blackbody curves, Wien’s law and the Stefan–Boltzmann law.
+
+Sunlight carries energy across space. Some of that energy arrives as visible light, and some arrives at wavelengths our eyes cannot detect. To estimate the Sun’s total energy output, we need to understand how hot matter emits radiation.
+
+### Thermal radiation
+
+Matter emits **thermal radiation** because of its temperature. You are emitting it now, chiefly as infrared radiation. A sufficiently hot piece of metal glows visibly: as its temperature rises, its glow becomes brighter and its color changes. (You should confirm that this agrees with your understanding of OpenStax Figure 5.8.)
+
+Visible light and infrared are forms of electromagnetic radiation. One way to distinguish them is by their **wavelength**, the distance between successive crests of the wave. Within visible light, red has longer wavelengths and blue has shorter wavelengths. Infrared (IR) lies beyond the red end of the visible spectrum and ultraviolet (UV) lies beyond the blue end.
+
+A hot object emits a range of wavelengths. Its **spectrum** describes how its radiation is distributed across that range. For an ideal thermal emitter, increasing the temperature increases the energy emitted at every wavelength and shifts the peak toward shorter wavelengths. The curves in OpenStax Figure 5.8 illustrate these changes.
+
+### The blackbody model
+
+To describe thermal radiation quantitatively, we use an idealized object called a **blackbody**. By definition, a blackbody absorbs all radiation incident on it. To be in thermodynamic equilibrium (which is equivalent to having a definite or "well-defined" temperature, it also emits thermal radiation with a spectrum determined entirely by that temperature. The name refers to its absorption, but a hot blackbody can glow brilliantly.
+
+The Sun’s visible surface, is called the **photosphere**. It produces a spectrum that approximately follows a blackbody curve, also called a **Planck curve**. We will study this curve in more detail when we discuss electromagnetic radiation and spectroscopy. In the meantime, we will take a phenomenological approach and just treat these phenomena as fact that we have been able to establish by observation, but do not necessarily understand the orgins of yet. (Hard sciences generally progress from observation to measurement to phenomenological modeling to (hopefull) theoretical understanding and quantitative prediction.)
+
+**Wien’s law** gives the peak wavelength of a blackbody spectrum plotted per unit wavelength:
+
+
+
+$$
+\lambda_{\max}T=b,\qquad b=2.90\times10^{-3}\,\mathrm{m\,K}.
+$$
+
+
+
+Here $T$ is the temperature in kelvin. Doubling the temperature halves the peak wavelength. The peak identifies the strongest part of a broad spectrum, but  radiation is also emitted at every other wavelength (as you can see from the curve). Rearranging gives $T=b/\lambda_{\max}$.
+
+![Solar reference spectral irradiance above Earth’s atmosphere from 300 to 1100 nm, showing a broad visible-light maximum and absorption features.](images/solar_reference_spectrum.png)
+
+*Solar reference spectrum at 1 au, before light passes through Earth’s atmosphere. The vertical axis gives arriving power per square meter per nanometer of wavelength. Follow the broad shape through the narrow absorption features when estimating the peak. Data: extraterrestrial column of the ASTM G173 reference dataset distributed with [pvlib](https://github.com/pvlib/pvlib-python/blob/main/pvlib/data/ASTMG173.csv); [reference-spectrum description](https://www.nlr.gov/grid/solar-resource/spectra-am1.5). This is a reference spectrum assembled from solar data, not a fitted blackbody curve.*
+
+### Energy, power, and flux
+
+We will now discuss the detection of energy. An object stably emitting radiation like a light bulb is by definition emitting certain total energy every second, so the natural SI unit for this is in joules/second. This is a **power** which is a measure of the energy per unit time.
+
+Suppose a patch of surface emits $100$ joules of radiation every second. Its emitted **power** is $100$ watts:
+
+
+
+$$
+1\,\mathrm{W}=1\,\mathrm{J/s}.
+$$
+
+
+
+When we measure the emission of an object, we have a detector of a definite size: we collect energy per unit area. Therefore, the more versatile and usable form is energy/area or power/area.
+
+To compare the emission from surfaces of different sizes, we divide the power by the emitting area. This gives the **radiative flux**:
+
+
+
+$$
+F=\frac{\text{emitted power}}{\text{emitting area}}.
+$$
+
+
+
+Flux is measured in watts per square meter. For example, a uniformly emitting surface that releases $100$ watts from an area of $2$ square meters has a flux of $50\,\mathrm{W/m^2}$. Each square meter emits $50$ joules every second.
+
+Since we are approximating warm bodies by a blackbody, we would like to know the total flux emitted by such an object at a fixed temperature $T$.
+This value is obtained by adding up the spectral flux per unit wavelength $F(\lambda)$ for each wavelength $\lambda$.
+(For calculus folks, we are integrating the Planck curve to find the total area under it.)
+This gives the **Stefan–Boltzmann law**
+
+
+
+$$
+F=\sigma_{\mathrm{SB}}T^4
+$$
+
+
+
+with the **Stefan–Boltzmann constant**
+
+
+
+$$
+\sigma_{\mathrm{SB}}=5.67\times10^{-8}\,\mathrm{W\,m^{-2}\,K^{-4}}.
+$$
+
+
+
+Multiplying these units by $T^4$, in kelvin to the fourth power, leaves $\mathrm{W/m^2}$, as required for a flux.
+
+The fourth power makes the emission strongly sensitive to temperature. If the temperature doubles, the emitted power from each square meter increases by a factor of $2^4=16$. On a graph of emitted flux per unit wavelength, adding up the area under the entire Planck curve gives this total flux.
+
+In Astropy, the constant is available as `sigma_sb`:
+
+```python
+from astropy.constants import sigma_sb
+from astropy import units as u
+
+print(sigma_sb)
+```
+
+### From the Sun’s surface to Earth
+
+The Sun’s **luminosity**, $L$, is its total radiated power. Treating its surface as a uniformly emitting sphere of radius $R_\odot$, we multiply the surface flux by the sphere’s area:
+
+
+
+$$
+L=4\pi R_\odot^2F.
+$$
+
+
+
+Thus temperature determines the power emitted per square meter, while the Sun’s size determines how many square meters are emitting.
+
+As sunlight travels outward, it spreads over an increasingly large area. At distance $r$, imagine a sphere surrounding the Sun. Assuming the radiation travels freely and the Sun radiates equally in all directions, the same luminosity passes through that sphere:
+
+
+
+$$
+F(r)=\frac{L}{4\pi r^2}.
+$$
+
+
+
+At twice the distance, the radiation is spread over four times the area, so each square meter receives one-quarter as much power. At Earth’s distance, this arriving flux is called the **solar constant**, measured above the atmosphere on a surface perpendicular to the Sun’s rays.
+
+> ### Problem 3 {.unlisted}
+> Use your own estimate throughout parts a–e. Keep extra digits while calculating and report your final estimates to about two significant figures. Use the solar radius retrieved in Problem 1d, and a distance of 1 au.
+>
+> a. Estimate the wavelength at the broad peak of the solar reference spectrum above. State Wien’s law and use it to estimate the temperature of the Sun’s photosphere in kelvin. Record a plausible range of peak wavelengths to show how precisely you can read the graph.
+>
+> b. Explain the **Stefan–Boltzmann equation**, and use your temperature estimate from part a to calculate the **flux** $F$ of energy radiating from the Sun’s surface. Be sure to include the proper units.
+>
+> c. Multiply your answer from part b by the area of the Sun to estimate its total **power** output, or **luminosity**.
+>
+> d. The [B83 thermonuclear bomb](https://en.wikipedia.org/wiki/B83_nuclear_bomb) has a maximum “yield” of 1.2 megatonnes. This is equivalent to a total energy of $5\times10^{15}\,\mathrm{J}$. Use your luminosity estimate to calculate how many B83s would need to detonate every second to have an equivalent power output.
+>
+> e. Use your luminosity estimate and the area of a sphere of radius 1 au to estimate the **solar constant**, in watts per square meter. Explain why this flux is so much smaller than the flux at the Sun’s surface. (Also, consider that you can easily get a very bad sunburn on Earth and consider what that suggests for a manned space mission to the Sun.)
+
+### Reviewing our estimates
+
+Your results began with an estimate of the wavelength at the broad peak of the solar spectrum. Because the top of the curve is fairly flat, slightly different choices give different temperatures. It also happens that absorption features cause an overall underestimation of flux at the low end, further skewing the peak. Those differences become larger in the emitted flux, which depends on the fourth power of temperature.
+
+Astronomers can make better use of the observations by comparing the shape of the spectrum across many wavelengths with theoretical spectra. Fitting a Planck curve uses much more information than locating its peak by eye and is sometimes required to compensate for absorption effects that chop the peak. More detailed models also account for absorption and the structure of the Sun’s atmosphere. The Sun’s spectrum departs from a perfect blackbody because we see radiation affected by material at different temperatures and by wavelength-dependent absorption ([NASA: the solar spectrum](https://acd-ext.gsfc.nasa.gov/anonftp/acd/daac_ozone/Lecture4/Text/Lecture_4/sunrad.html)).
+
+For calculations of total energy output, we use the Sun’s **effective temperature**: the temperature of a blackbody that emits the same power per square meter as the Sun. From measured solar irradiance and our distance, we infer luminosity. Combining that luminosity with the measured radius gives
+
+
+
+$$
+T_{\mathrm{eff}}=\left(\frac{L_\odot}{4\pi R_\odot^2\sigma_{\mathrm{SB}}}\right)^{1/4}.
+$$
+
+
+
+For the remainder of this packet, we will use these rounded reference values, consistent with the [IAU nominal solar constants](https://arxiv.org/abs/1510.07674). Nominal constants provide fixed reference values based on measurements; the actual Sun has measurement uncertainties and varies slightly with time.
+
+| Quantity | Adopted value |
+|---|---:|
+| Solar radius | $6.96\times10^8\,\mathrm{m}$ |
+| Effective temperature | $5770\,\mathrm{K}$ |
+| Emitted surface flux | $6.3\times10^7\,\mathrm{W/m^2}$ |
+| Luminosity | $3.83\times10^{26}\,\mathrm{W}$ |
+| Solar irradiance at 1 au | $1360\,\mathrm{W/m^2}$ |
+
+Compare these with your estimates. How much did your estimated temperature differ? How did that difference affect your predicted luminosity? For a fixed radius, dividing your temperature by the reference temperature and raising that ratio to the fourth power gives the corresponding luminosity ratio. A temperature estimate about 9% low produces a luminosity about 31% low.
+
+Your calculation shows how a spectrum and a radius can provide an estimate of a star’s energy output. The reference values give us a common starting point for the investigations that follow. For rough calculations, we will continue to round the luminosity to
+
+
+
+$$
+L\approx4\times10^{26}\,\mathrm{W}.\tag{1}
+$$
+
+## Rotation
+
+**Assigned reading:** [§15.2, The Solar Cycle](https://openstax.org/books/astronomy-2e/pages/15-2-the-solar-cycle), and [§15.3, Solar Activity above the Photosphere](https://openstax.org/books/astronomy-2e/pages/15-3-solar-activity-above-the-photosphere). Focus on sunspots, differential rotation and the distinction between a persistent active region, a flare and a coronal mass ejection.
+
+We will now study the rotational period of the Sun. The Sun spins **differentially**, meaning that it has different rotational periods at different latitudes. This is only possible because the Sun is not a solid ball. Some of these periods are easy to determine by tracking **Sun spots**.
+
+> ### Problem 4  {.unlisted}
+> Sun spots appear mainly at low and middle latitudes. The Sun’s rotation period relative to the distant stars is approximately 25 days at the equator, 28 days at latitude 40°, and 36 days at latitude 80°. High-latitude rotation can be measured by other methods.
+>
+> a. Using a compass and protractor, draw a cross-sectional view of the Sun and label the periods at these latitudes.
+>
+> b. Go to [helioviewer.org](https://helioviewer.org) and track a persistent sunspot group. Use SDO/HMI continuum (visible-light intensity) images, with solar north up. A useful historical example is the large southern group AR 3664 during 7–10 May 2024. Start at 12:00 UTC on 7 May, then advance one day at a time through 10 May, keeping the image scale and orientation fixed. (Tip: If you patiently let it load frame-by-frame once, you can cycle through more quickly after.) Record the actual image timestamps and follow the same identifiable spot or the center of the group. Save or sketch its positions.
+>
+> To estimate rotation, we must account for the spherical surface: equal distances across the image do not represent equal rotation angles. On each image, draw the horizontal chord across the disk at the group’s height. Measure the group’s signed horizontal distance $x$ from the chord midpoint and the chord’s half-width $a$, using the same ruler units. Draw a semicircle of radius $a$ viewed from above. Locate each measured $x$ on its diameter, project perpendicular to that diameter onto the semicircle, and use a protractor to measure the signed angle from the midpoint of the visible arc. The change in this angle estimates the rotation angle $\Delta\theta$.
+>
+> Use $P_{\rm apparent}\approx360^\circ\Delta t/|\Delta\theta|$, with elapsed time $\Delta t$ in days. Use positions away from the limbs and report an approximate result: the construction neglects the small tilt of the solar axis and the group can change shape. Earth’s orbital motion makes this apparent period longer than the period relative to the distant stars. Include the images, timestamps, measured angle and one source of uncertainty with your answer.
+
+# Structure of the Sun
+
+**Assigned reading:** Finish [§15.1](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun), beginning with “The Solar Photosphere,” and read [§16.3, The Solar Interior: Theory](https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory). Use the layer descriptions and Figure 16.16 for Problem 5. Then read [§16.4, The Solar Interior: Observations](https://openstax.org/books/astronomy-2e/pages/16-4-the-solar-interior-observations), focusing on what solar oscillations and neutrinos tell us about the interior; the detector history is optional.
+
+Let’s delve a bit into the interior of the Sun. The Sun is roughly a series of concentric shells. The dimensions below are rounded, schematic values; the atmospheric boundaries vary:
+
+* **core** with radius 200,000 km
+* **radiation zone** with thickness 300,000 km
+* **convection zone** with thickness 200,000 km
+* **photosphere** with thickness 500 km
+* **chromosphere** with thickness 1500 km
+* **transition zone** with a characteristic thickness of about 100 km
+* **corona** extending millions of kilometers and merging into the solar wind
+
+![Solar radius scale and enlarged atmospheric thickness guide.](images/solar_layer_scales.png)
+
+*Scale guide: the interior uses the packet’s rounded radii. The atmosphere has its own enlarged height scale; its boundaries are schematic. The corona continues above the frame.*
+
+> ### Problem 5 {.unlisted}
+> Use the scale guide above and the textbook figures below to investigate the Sun’s layers. Annotate a copy or sketch of the guide as needed.
+>
+> a. The photosphere is the part of the Sun that we see as the surface. Assuming this, compute the size of the Sun and compare to your data above.
+>
+> b. Calculate the fractional size of the photosphere’s thickness as compared to the radius of the Sun. This should be a tiny number that explains why the “edge” of the Sun looks so “sharp” to us. (See the photosphere discussion in [Astronomy 2e §15.1](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun).)
+>
+> c. Use Figure 15.4 in [§15.1, The Structure and Composition of the Sun](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun), and Figure 16.16 in [§16.3, The Solar Interior: Theory](https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory). Mark the approximate core boundary and the boundary between radiative and convective energy transport on the scale guide. Express each as a fraction of the Sun’s radius. Explain why the atmosphere needs its own enlarged scale.
+>
+> d. Compare the interior temperature profile in Figure 16.16 with the atmospheric profile in Figure 15.8 of [§15.1](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun). Where does temperature decrease outward, and where does it increase? Identify the region with the sharp atmospheric temperature rise. Explain why a single linear graph covering the whole Sun would make the atmospheric changes difficult to see.
+>
+> e. Use the density panel of Figure 16.16 to estimate the central mass density. Convert it to kg/m³ and compare it with both the density of iron (7800 kg/m³) and the mean solar density you calculated in Problem 2c. What do these comparisons tell you about how the Sun’s matter is distributed? Does a curve that appears to reach zero on this scale mean the outer layers are empty?
+
+## Solar wind
+
+**Assigned reading:** Revisit “The Solar Wind” in [§15.1](https://openstax.org/books/astronomy-2e/pages/15-1-the-structure-and-composition-of-the-sun), then read [§15.4, Space Weather](https://openstax.org/books/astronomy-2e/pages/15-4-space-weather), from the opening through “Solar Storm Damage on Earth.” Connect the escaping material to its effects near Earth. The remaining discussion of solar activity and climate is optional.
+
+> ### Problem 6 {.unlisted}
+> a. Calculate the escape speed at the base of the corona, taking its distance from the Sun’s center to be $7\times10^8\,\mathrm{m}$. Express it in km/s and compare it quantitatively with Earth’s surface escape speed.
+>
+> b. For this estimate, take the coronal plasma to have an insanely high temperature of $T\sim 3\,\mathrm{MK}$ (megakelvin). Recall from Solar System II that the average translational kinetic energy per particle is $3k_BT/2$. Calculate the root-mean-square speed of a proton in this plasma and compare it with your escape speed.
+>
+> Although the thermal speed of the coronal protons is lower than the escape speed, measurements show that there is a [**solar wind**](https://en.wikipedia.org/wiki/Solar_wind#:~:text=As%20a%20result%20of%20thermal,velocity%20of%20618%20km%2Fs.) made mostly of protons (i.e. ionized hydrogen), electrons, and helium nuclei, with trace amounts of heavier ions. For this rough mass-loss estimate, approximate the escaping matter as $1\times 10^{36}$ protons per second.
+>
+> c. Show that the solar wind is carrying away around $2\times 10^9\,\mathrm{kg}$ of matter every second. (For perspective, this is the equivalent of [20 Ford-class aircraft carriers](https://en.wikipedia.org/wiki/Gerald_R._Ford-class_aircraft_carrier) per second.)
+>
+> d. This sounds like a huge number, but write the rate of mass loss as a fraction of solar mass.
+>
+> e. If this rate remained constant, show that it would take $4\times 10^{13}$ years to evaporate. (This is a *very* rough estimate, but for comparison, the universe is only 14 billion years old.)
+>
+> f. Assuming the Sun formed 4.6 billion years ago, make a rough estimate of the percentage of the solar mass carried away by the solar wind over the Sun’s current lifetime.
+
+Comparing a single thermal speed with the escape speed does not determine a mass-loss rate. The hot corona expands outward as the solar wind; pressure gradients and energy supplied through magnetic processes contribute to its acceleration. The details of coronal heating and wind acceleration remain under study. In 2018, the [Parker Solar Probe](https://en.wikipedia.org/wiki/Parker_Solar_Probe) was sent to investigate this phenomenon.
+
+# Energy generation
+
+**Assigned reading:** [§16.1, Sources of Sunshine: Thermal and Gravitational Energy](https://openstax.org/books/astronomy-2e/pages/16-1-sources-of-sunshine-thermal-and-gravitational-energy), especially “Gravitational Contraction as a Source of Energy.” The earlier energy review may be skimmed.
+
+After Problem 3, we adopted the reference luminosity summarized in equation (1). We will now 	investigate the mechanisms that could potentially give rise to such immense powers.
+
+> ### Problem 7 {.unlisted}
+> At various points throughout this class, you estimated the magnitude of the gravitational potential energy of an object of mass $M$ and radius $R$ to be $U\sim GM^2/R$. Continuing with dimensional analysis, combine this result with the rate of energy conversion of the Sun adopted after Problem 3 (cf. eq. 1) to give a rough estimate of how long the Sun could continue to shine at this rate if it could use all its gravitational energy to do so.
+
+What you have just derived in problem 7 is called the **Kelvin-Helmholtz time scale**. It estimates how long a gravitational energy reservoir of order $GM^2/R$ could sustain the present luminosity. The density profile and the fraction of released gravitational energy that escapes as radiation affect the numerical coefficient. Our estimate is about 30 million years, roughly 150 times shorter than the Sun’s 4.6 billion year age. Gravitational contraction alone cannot sustain the present luminosity over that age.
+
+OpenStax §16.1 quotes roughly 100 million years, using an energy reservoir rounded to $10^{42}\,\mathrm{J}$. Our estimate $GM^2/R$ is about $4\times10^{41}\,\mathrm{J}$ and gives roughly 30 million years. The different rough energy estimates account for the factor-of-a-few difference; both fall far short of the Sun’s age.
+
+## Nuclear fusion
+
+**Assigned reading:** [§16.2, Mass, Energy, and the Theory of Relativity](https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity), especially “Converting Matter into Energy” and the proton–proton chain. Follow how the initial and final particles account for the released energy. Biographical and fusion-reactor sidebars are optional.
+
+In the previous section, we concluded that the gravitational potential energy of the Sun was insufficient to explain its persistent luminosity. In this section, we will develop evidence that the mechanism responsible for the energy output of the Sun is nuclear fusion.
+
+The basic idea is **Einstein’s mass-energy relation**
+
+
+$$
+E = mc²\tag{3}
+$$
+
+
+where
+
+
+$$
+c = 299,792,458\,\mathrm{m/s}	\tag{4}
+$$
+
+
+is the speed of light in vacuum: a universal constant like Newton’s and Planck’s, meaning that any inertial observer would measure the same number for its value.
+
+Equation (3) gives the rest energy associated with mass $m$. When the total rest mass of the products of a reaction is smaller than that of the initial particles, the difference $\Delta m$ supplies released energy $\Delta E=\Delta m c^2$. Binding a nucleus can release energy in this way; separating it into its constituents requires energy. See the mass-energy and fusion discussion in Astronomy 2e §16.2 \[[1](https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity)\].
+
+> ### Problem 8 {.unlisted}
+> a. Use dimensional analysis to confirm that the mass-energy relation (3) has units of energy.
+>
+> b. Use the NIST [CODATA](https://physics.nist.gov/cuu/Constants/) website to find the masses of an electron, proton, neutron, deuteron (<sup>2</sup>H⁺ nucleus), helion (<sup>3</sup>He⁺⁺ nucleus), and alpha particle (<sup>4</sup>He⁺⁺ nucleus). Store their names and masses in Python lists in the same order, with proper units attached to each mass. Print each name beside its mass.
+>
+> Go nuts with significant figures; we’re gonna need ‘em!
+
+**Python hint:** A list holds several entries in order. `zip` pairs corresponding entries from two lists so that a loop can work with each pair:
+
+```python
+names = ["sample A", "sample B"]
+masses = [2 * u.kg, 3 * u.kg]
+for name, mass in zip(names, masses):
+    print(name, mass)
+```
+
+Replace the sample entries with the six particles and their masses. Keep both lists in the same order.
+
+Einstein's mass formula (3) allows us to convert between mass and energy: It makes sense to say that the neutron has a rest energy of $1.5\times 10^{-10}\,\mathrm{J}$. What we mean by this is that, if we take the mass of the neutron you found above and multiply by the square of the speed of light, we get this much energy \[[1](https://openstax.org/books/astronomy-2e/pages/16-2-mass-energy-and-the-theory-of-relativity)\]. Thus, if you were to somehow convert the neutron's mass entirely into pure energy, you would get this much energy from that procees.
+
+It is common in the physics of fundamental particles to refer to  masses by an energy, but the unit of choice is not the Joule. Strangely, the convention is to refer to the **electron-volt** which is defined to be the kinetic energy of an electron that has been accelerated through an electric potential difference of 1 volt. Its value is
+
+
+$$
+1\ \mathrm{eV} = 1.602 176 634 \times 10^{-19}\ \mathrm{J}
+$$
+
+
+
+The rest energies of the particles and nuclei listed above are conveniently expressed in mega-electron-volts (MeV), where $1\,\mathrm{MeV}$ $=10^6\,\mathrm{eV}$.
+
+
+$$
+1\,\mathrm{J} = 6.241 509 074 \times 10^{12}\,\mathrm{MeV}
+$$
+
+
+Combining this with Einstein's relation, the rest energy of one kilogram is
+
+
+$$
+(1\ \mathrm{kg})c^2 = 5.609\ 588\ 603 \times 10^{29}\ \mathrm{MeV}.
+$$
+
+
+
+> ### Problem 9 {.unlisted}
+> Convert the masses of the particles and nuclei you found in problem 8 into rest energies in MeV. Use a loop over your lists and print each particle’s name beside its rest energy.
+
+A proto-stellar object reaches the main sequence when sustained core fusion of hydrogen into helium supplies essentially all its radiated energy.
+
+> ### Problem 10  {.unlisted}
+> a. Carefully calculate the **binding energy** of the helium nucleus by comparing the energy associated to its mass with that associated to 2 free protons and 2 free neutrons. To do this, use your results from problem 8\. Hint: This energy should come out to 28 MeV.
+>
+> b . Show that this is equivalent to about 7 MeV or $1.1\times 10^{-12}\,\mathrm{J}$ per nucleon.
+>
+> c. For hydrogen fusion, two of the four initial protons become neutrons. Including annihilation of the two emitted positrons with two electrons, the net mass difference per helium nucleus is $4m_p+2m_e-m_\alpha$, corresponding to about 26.7 MeV. Show your numerical calculation using this mass difference and the mass of a proton to show that fusing 1 kg worth of protons releases approximately $6.4 \times 10^{14}\,\mathrm{J}$. Ignore the small fraction carried away by neutrinos for this estimate.
+>
+> d. Use your calculated energy per unit mass together with the luminosity of the Sun from equation (1). Write and evaluate the calculation, with units, to show that the Sun burns hydrogen at an eyebrow-raising rate of 600 billion kilograms per second.
+>
+> e. The mass processed in one second at the rate you found in part d is the size of a small mountain. Demonstrate this by modeling a mountain by a cone with equal height and base radius and using the density of $2700\,\mathrm{kg/m^3}$ of the upper crust of the Earth to estimate the height of the cone. (Mountains and their size classification are discussed in [this Wikipedia page](https://en.wikipedia.org/wiki/Mountain#Definition).)
+>
+> f. To put yourself at ease, calculate the time in years that it will take to convert one solar mass of hydrogen completely to helium.
+
+This is an overestimate, because it treats the whole Sun as usable hydrogen fuel, whereas hydrogen fusion occurs in the core and the Sun also contains helium and heavier elements. For a rough fuel-budget estimate, take the hydrogen available for main-sequence fusion to be about 10% of the Sun’s total mass.
+
+> ### Problem 11 {.unlisted}
+> Use this estimate to adjust your calculation in 10f.
+
+This simple fuel-budget estimate is of order 10 billion years. As hydrogen is converted into helium, the core’s temperature and density gradually rise, and the Sun’s luminosity increases. A more precise lifetime requires a model that follows these changes. Stellar models give the Sun’s main-sequence lifetime as roughly 10 billion years. Since it is already 4.6 billion years old, we can expect the Sun to continue happily on the main sequence for another 5 billion years.
+
+**Note on mass and energy.** The physical intuition behind this is the following: Contrary to what you learned in chemistry (and Newtonian physics), mass is not required to be conserved in physical processes. Instead, mass is a form of energy with another form being, for example, kinetic energy (the energy of motion). Together they are conserved, but mass can be converted to energy and *vice versa*. You can think of Einstein's famous formula as the energy you would get out of a particle if you converted its mass entirely to energy.
