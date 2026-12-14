@@ -200,7 +200,7 @@ A hot object emits a range of wavelengths. Its **spectrum** describes how its ra
 
 ### The blackbody model
 
-To describe thermal radiation quantitatively, we use an idealized object called a **blackbody**. By definition, a blackbody absorbs all radiation incident on it. To be in thermodynamic equilibrium (which is equivalent to having a definite or "well-defined" temperature, it also emits thermal radiation with a spectrum determined entirely by that temperature. The name refers to its absorption, but a hot blackbody can glow brilliantly.
+To describe thermal radiation quantitatively, we use an idealized object called a **blackbody**. By definition, a blackbody absorbs all radiation incident on it. In thermodynamic equilibrium at temperature $T$, it also emits thermal radiation with a spectrum determined entirely by that temperature. The name refers to its absorption, but a hot blackbody can glow brilliantly.
 
 The Sun’s visible surface, is called the **photosphere**. It produces a spectrum that approximately follows a blackbody curve, also called a **Planck curve**. We will study this curve in more detail when we discuss electromagnetic radiation and spectroscopy. In the meantime, we will take a phenomenological approach and just treat these phenomena as fact that we have been able to establish by observation, but do not necessarily understand the orgins of yet. (Hard sciences generally progress from observation to measurement to phenomenological modeling to (hopefull) theoretical understanding and quantitative prediction.)
 
